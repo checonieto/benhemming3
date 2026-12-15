@@ -150,8 +150,8 @@
         .hero-bg::after {
             content: ''; position: absolute; inset: 0;
             background:
-                radial-gradient(ellipse at 80% 20%, rgba(42,157,143,.45), transparent 55%),
-                linear-gradient(110deg, rgba(15,43,41,.95) 0%, rgba(23,61,58,.82) 45%, rgba(42,157,143,.55) 100%);
+                linear-gradient(100deg, rgba(15,43,41,.88) 0%, rgba(15,43,41,.62) 40%, rgba(23,61,58,.25) 70%, rgba(23,61,58,.1) 100%),
+                linear-gradient(to top, rgba(15,43,41,.55), transparent 35%);
         }
         @keyframes drift { from { transform: scale(1.12) translateX(0); } to { transform: scale(1.18) translateX(-2%); } }
 
@@ -168,10 +168,12 @@
         .hero-tag i { color: var(--gold); }
         .hero h1 { font-size: clamp(3rem, 6.4vw, 5.4rem); margin-bottom: 24px; font-weight: 600; }
         .hero h1 em { font-style: italic; font-weight: 500; color: var(--gold-light); }
+        .hero h1, .hero p.lede { text-shadow: 0 2px 18px rgba(0,0,0,.35); }
         .hero p.lede { font-size: 1.15rem; max-width: 56ch; opacity: .9; margin-bottom: 38px; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
 
         .hero-visual { position: relative; justify-self: center; width: min(100%, 400px); }
+        .hero-frame-wrap { position: relative; }
         .hero-frame {
             position: relative; aspect-ratio: 4 / 5;
             border-radius: 999px 999px 30px 30px; overflow: hidden;
@@ -206,8 +208,17 @@
         }
         .float-badge strong { display: block; font-family: var(--serif); font-size: 1.5rem; line-height: 1; }
         .float-badge span { font-size: .8rem; color: var(--stone); font-weight: 600; }
-        .badge-a { left: -60px; bottom: 60px; }
-        .badge-b { right: -40px; top: 70px; animation-delay: -2.5s; }
+        .hero-badges {
+            position: relative; z-index: 2;
+            display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .hero-badges .float-badge { position: relative; padding: 10px 16px 10px 10px; gap: 10px; border-radius: 16px; }
+        .hero-badges { flex-wrap: nowrap; margin: 40px -40px 0; }
+        .hero-badges .float-badge i { width: 36px; height: 36px; border-radius: 10px; }
+        .hero-badges .float-badge strong { font-size: 1.25rem; white-space: nowrap; }
+        .hero-badges .float-badge span { white-space: nowrap; font-size: .75rem; }
+        .badge-b { animation-delay: -2.5s; }
         @keyframes bob { 50% { transform: translateY(-10px); } }
 
         .scroll-cue {
@@ -535,10 +546,11 @@
             .wrap { padding: 0 20px; }
             .brand-text span { display: none; }
             .hero-actions .btn, .contact-actions .btn { width: 100%; }
-            .badge-a { left: -18px; bottom: 30px; }
-            .badge-b { right: -14px; top: 30px; }
-            .float-badge { padding: 10px 14px; }
-            .float-badge strong { font-size: 1.2rem; }
+            .hero-badges { margin: 32px -24px 0; gap: 10px; }
+            .hero-badges .float-badge { padding: 8px 12px 8px 8px; }
+            .hero-badges .float-badge i { width: 30px; height: 30px; font-size: .8rem; }
+            .hero-badges .float-badge strong { font-size: 1.05rem; }
+            .hero-badges .float-badge span { font-size: .7rem; }
             .about, .services, .specialties, .insurance { padding: 90px 0; }
             .about-copy blockquote { padding: 22px 22px 22px 56px; font-size: 1.3rem; }
             .about-photo { width: 75%; max-width: 280px; }
@@ -592,17 +604,21 @@
                     </div>
                 </div>
                 <div class="hero-visual">
+                    <div class="hero-frame-wrap">
                     <div class="hero-ring" aria-hidden="true"></div>
                     <div class="hero-frame">
                         <img src="benjamin.jpg" alt="Ben Hemming, LCSW, PhD">
                     </div>
-                    <div class="float-badge badge-a">
-                        <i class="fas fa-award"></i>
-                        <div><strong>20+ years</strong><span>of experience</span></div>
                     </div>
-                    <div class="float-badge badge-b">
-                        <i class="fas fa-user-graduate"></i>
-                        <div><strong>LCSW, PhD</strong><span>Licensed clinician</span></div>
+                    <div class="hero-badges">
+                        <div class="float-badge badge-a">
+                            <i class="fas fa-award"></i>
+                            <div><strong>20+ years</strong><span>of experience</span></div>
+                        </div>
+                        <div class="float-badge badge-b">
+                            <i class="fas fa-user-graduate"></i>
+                            <div><strong>LCSW, PhD</strong><span>Licensed clinician</span></div>
+                        </div>
                     </div>
                 </div>
             </div>
